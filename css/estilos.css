@@ -1,0 +1,599 @@
+/* ===== Base: colores, letras, botones y escenas ===== */
+:root {
+  color-scheme: dark;
+  --paper: #fff6e6;
+  --ink: #43121f;
+  --red: #c3202f;
+  --pine: #1f5a41;
+  --gold: #f6c65b;
+}
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+html,
+body {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+body {
+  background: linear-gradient(#35091d, #7c1f38 58%, #c4565a);
+  color: var(--paper);
+  font:
+    400 18px/1.5 Kalam,
+    'Comic Sans MS',
+    cursive;
+}
+h1,
+h2 {
+  font:
+    400 clamp(38px, 11vw, 52px) / 1.05 'Berkshire Swash',
+    Georgia,
+    serif;
+  margin: 0;
+  text-align: center;
+}
+button {
+  font: inherit;
+  color: inherit;
+  border: 0;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+button:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+.go {
+  background: var(--red);
+  color: #fff;
+  font-weight: 700;
+  min-height: 48px;
+  padding: 8px 24px;
+  border-radius: 24px;
+  box-shadow: 0 4px 0 #7f101c;
+}
+.go:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #7f101c;
+}
+.scene {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  padding: 64px 16px 20px;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.7s,
+    visibility 0.7s;
+}
+.scene.on {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* ===== Fondo: paisaje, nieve, luces y botón de música ===== */
+#land,
+#snow,
+#wire {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  pointer-events: none;
+}
+#land {
+  bottom: 0;
+  height: 46%;
+  overflow: visible;
+}
+#snow {
+  top: 0;
+  height: 100%;
+}
+#wire {
+  top: 0;
+  height: 70px;
+}
+#wire circle {
+  animation: tw 2.4s infinite alternate ease-in-out;
+}
+@keyframes tw {
+  from {
+    opacity: 0.35;
+  }
+  to {
+    opacity: 1;
+  }
+}
+#music {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  z-index: 9;
+  min-height: 44px;
+  padding: 6px 16px;
+  border-radius: 22px;
+  background: #35091d;
+  font-size: 15px;
+}
+
+/* ===== Escena 1: el sobre ===== */
+#env {
+  position: relative;
+  width: min(84vw, 400px, 62vh);
+  aspect-ratio: 1.45;
+  perspective: 900px;
+  display: block;
+  animation: bob 3.5s infinite ease-in-out;
+  filter: none;
+}
+@keyframes bob {
+  50% {
+    transform: translateY(-8px);
+  }
+}
+#env i {
+  position: absolute;
+  inset: 0;
+  border-radius: 8px;
+  display: block;
+}
+.back {
+  background: #d9b98f;
+  box-shadow: 0 14px 0 -4px #35091d55;
+}
+.sheet {
+  inset: 5% 5% 8% !important;
+  background: #fffdf7;
+  transition: transform 0.9s 0.75s cubic-bezier(0.3, 0.9, 0.4, 1);
+}
+.pocket {
+  background: linear-gradient(#f4dfbd, #fff0d6);
+  clip-path: polygon(0 0, 50% 56%, 100% 0, 100% 100%, 0 100%);
+}
+.fold {
+  background: #e7cba2;
+  clip-path: polygon(0 100%, 50% 50%, 100% 100%, 97% 100%, 50% 53%, 3% 100%);
+}
+.flap {
+  background: linear-gradient(#fff3dc, #efd4a9);
+  clip-path: polygon(0 0, 100% 0, 50% 64%);
+  transform-origin: top;
+  transition: transform 0.7s 0.25s ease-in;
+}
+.seal {
+  position: absolute;
+  left: 50%;
+  top: 60%;
+  width: 25%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  transition:
+    transform 0.35s,
+    opacity 0.35s;
+}
+.open {
+  animation: none !important;
+}
+.open .flap {
+  transform: rotateX(180deg);
+  z-index: 0;
+}
+.open .sheet {
+  transform: translateY(-62%);
+}
+.open .seal {
+  transform: translate(-50%, -10%) scale(1.5) rotate(25deg);
+  opacity: 0;
+}
+#s1 h1,
+#s1 p {
+  transition: opacity 0.3s;
+}
+#s1.bye h1,
+#s1.bye p {
+  opacity: 0;
+}
+#s1 p {
+  margin: 0;
+  font:
+    400 20px/1.4 'Berkshire Swash',
+    Georgia,
+    serif;
+  background: #35091d;
+  border-radius: 20px;
+  padding: 6px 20px;
+}
+
+/* ===== Escena 2: la carta ===== */
+#paper {
+  position: relative;
+  width: min(100%, 560px);
+  max-height: calc(100% - 66px);
+  overflow-y: auto;
+  color-scheme: light;
+  scrollbar-width: thin;
+  scrollbar-color: #d9a3a0 transparent;
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 6px;
+  padding: 30px clamp(20px, 6vw, 44px) 44px;
+  box-shadow: 0 12px 0 -4px #35091d66;
+  transform: translateY(40px) scale(0.9);
+  transition: transform 0.8s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+.on #paper {
+  transform: none;
+}
+/* Difumina el borde de abajo cuando aún queda carta por leer */
+#paper.mas::after {
+  content: '';
+  display: block;
+  position: sticky;
+  bottom: -44px;
+  height: 70px;
+  margin-top: -70px;
+  background: linear-gradient(#fff6e600, #fff6e6);
+  pointer-events: none;
+}
+#paper h2 {
+  text-align: left;
+  color: var(--red);
+  font-size: 38px;
+  margin-bottom: 10px;
+}
+#paper p {
+  margin: 0 0 0.45em;
+  font-size: 17px;
+  line-height: 1.4;
+  text-align: justify;
+  hyphens: auto;
+}
+#paper .sign {
+  font:
+    400 27px/1.2 'Berkshire Swash',
+    Georgia,
+    serif;
+  color: var(--pine);
+  margin: 34px 0 0;
+}
+#paper svg {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 128px;
+}
+#paper b {
+  font-weight: inherit;
+  opacity: 0;
+  transition: opacity 0.35s;
+}
+#paper b.v {
+  opacity: 1;
+}
+#s2 {
+  padding-bottom: 66px;
+  gap: 14px;
+}
+#paper,
+#next {
+  z-index: 2;
+}
+#next {
+  position: relative;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.5s;
+}
+#next.v {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* ===== Escena 3: el arbolito ===== */
+#s3 {
+  gap: 10px;
+  padding-bottom: 64px;
+}
+#tree {
+  position: relative;
+  height: min(calc(100vh - 274px), 115vw, 580px);
+  height: min(calc(100dvh - 274px), 115vw, 580px);
+  flex: none;
+  aspect-ratio: 0.8;
+}
+#tree > svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+#tree > .encima {
+  position: absolute;
+  inset: 0;
+}
+#tree .l {
+  opacity: 0;
+}
+#tree .l.v {
+  animation: tw 1.6s infinite alternate;
+}
+#star path {
+  fill: #b98236;
+  transition: fill 0.6s;
+}
+#star .claro {
+  fill: #dcab58;
+}
+.done #star path {
+  fill: #ffcf4d;
+}
+.done #star .claro {
+  fill: #fff0b0;
+}
+#halo {
+  opacity: 0;
+  transition: opacity 1s;
+}
+.done #halo {
+  opacity: 1;
+}
+.ball {
+  position: absolute;
+  width: min(14%, 54px);
+  aspect-ratio: 0.87;
+  margin: max(-8%, -31px) 0 0 max(-7%, -27px);
+  animation: sw 2.6s infinite alternate ease-in-out;
+  transform-origin: 50% 0;
+}
+@keyframes sw {
+  from {
+    transform: rotate(-6deg);
+  }
+  to {
+    transform: rotate(6deg);
+  }
+}
+.ball svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.ball .r {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2.5;
+  opacity: 0;
+}
+.ball.v .r {
+  opacity: 0.9;
+}
+#wish {
+  position: relative;
+  z-index: 2;
+  width: min(100%, 460px);
+  min-height: 124px;
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 10px;
+  padding: 14px 20px;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 8px;
+  text-align: center;
+  font-size: 19px;
+  line-height: 1.35;
+}
+/* Indicación del inicio: resaltada para distinguirla de los deseos */
+#wish .pista {
+  font:
+    400 clamp(19px, 5.8vw, 25px) / 1.3 'Berkshire Swash',
+    Georgia,
+    serif;
+  color: var(--red);
+  animation: pista 1.8s infinite alternate ease-in-out;
+}
+@keyframes pista {
+  to {
+    transform: scale(1.045);
+  }
+}
+#wish strong {
+  font:
+    400 clamp(22px, 7vw, 30px) / 1.1 'Berkshire Swash',
+    Georgia,
+    serif;
+  color: var(--red);
+}
+#again {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 6px 20px;
+  border-radius: 22px;
+  background: var(--pine);
+  color: #fff;
+  box-shadow: 0 4px 0 #0f3527;
+}
+#again svg {
+  width: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linejoin: round;
+  transition: transform 0.5s;
+}
+
+/* ===== Los tres botones: letra derecha y una ola dorada al pasar el mouse ===== */
+#next,
+#again,
+#music {
+  isolation: isolate;
+  overflow: hidden;
+  font:
+    400 20px/1.3 'Berkshire Swash',
+    Georgia,
+    serif;
+  transition:
+    color 0.4s,
+    box-shadow 0.4s,
+    transform 0.15s,
+    opacity 0.5s;
+}
+#again {
+  position: relative;
+  font-size: 19px;
+}
+#music {
+  font-size: 16px;
+}
+#next::before,
+#again::before,
+#music::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  left: -15%;
+  top: 0;
+  width: 130%;
+  aspect-ratio: 1;
+  border-radius: 42%;
+  background: linear-gradient(#ffe9a8, #f6c65b 40%);
+  transform: translateY(var(--fondo, 60px)) rotate(0);
+  transition: transform 0.8s cubic-bezier(0.3, 0.7, 0.3, 1);
+}
+@media (hover: hover) {
+  #next:hover,
+  #again:hover,
+  #music:hover {
+    color: var(--ink);
+    box-shadow:
+      0 4px 0 #b98236,
+      0 0 0 3px #fff0b0,
+      0 6px 24px 4px #f6c65b80;
+  }
+  #next:hover::before,
+  #again:hover::before,
+  #music:hover::before {
+    transform: translateY(-22%) rotate(80deg);
+  }
+  #again:hover svg {
+    transform: rotate(-10deg) scale(1.12);
+  }
+}
+#next:active,
+#again:active,
+#music:active {
+  transform: translateY(3px);
+}
+
+/* ===== Celular ===== */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+body {
+  overscroll-behavior: none;
+}
+#paper {
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+button {
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
+}
+/* Zona para tocar más grande que la bolita */
+.ball::after {
+  content: '';
+  position: absolute;
+  inset: -7px;
+  border-radius: 50%;
+}
+/* Sin mouse: la ola dorada sale al tocar el botón */
+@media (hover: none) {
+  #next:active,
+  #again:active,
+  #music:active {
+    color: var(--ink);
+    box-shadow:
+      0 1px 0 #b98236,
+      0 0 0 3px #fff0b0;
+  }
+  #next:active::before,
+  #again:active::before,
+  #music:active::before {
+    transform: translateY(-22%) rotate(80deg);
+    transition-duration: 0.25s;
+  }
+}
+/* Celulares bajitos: menos aire arriba para que el árbol sea más grande */
+@media (max-height: 700px) and (orientation: portrait) {
+  #s3 {
+    padding-top: 46px;
+    padding-bottom: 60px;
+    gap: 6px;
+  }
+  #tree {
+    height: min(calc(100vh - 232px), 115vw);
+    height: min(calc(100dvh - 232px), 115vw);
+  }
+  #wish {
+    min-height: 116px;
+    padding: 10px 16px;
+  }
+}
+/* Celular echado: todo se acomoda en dos columnas */
+@media (max-height: 500px) and (orientation: landscape) {
+  h1 {
+    font-size: 34px;
+  }
+  #s1 {
+    gap: 14px;
+    padding: 44px 16px 10px;
+  }
+  #s2,
+  #s3 {
+    flex-direction: row;
+    gap: 24px;
+    padding: 14px max(20px, env(safe-area-inset-right)) 14px max(20px, env(safe-area-inset-left));
+  }
+  #paper {
+    width: min(66%, 560px);
+    max-height: 100%;
+  }
+  #tree {
+    height: calc(100vh - 28px);
+    height: calc(100dvh - 28px);
+  }
+  #wish {
+    width: min(48%, 420px);
+  }
+  #wish .pista {
+    font-size: 21px;
+  }
+  #wish strong {
+    font-size: 25px;
+  }
+}
+
+/* ===== Accesibilidad: sin movimiento si la persona lo pidió en su equipo ===== */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

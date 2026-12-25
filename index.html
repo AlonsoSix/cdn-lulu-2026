@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>CDN Lulu 2026</title>
+    <meta
+      name="claude:search"
+      content="Tarjeta de Navidad interactiva en español. Se toca el sello de un sobre, sale una carta que se escribe sola y luego se encienden las esferas de un arbolito para leer deseos. Noche color vino con nieve, pinos, luces y música de cajita. También: carta navideña, postal digital, Christmas card."
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Berkshire+Swash&family=Kalam:wght@400;700&display=swap"
+    />
+    <link rel="icon" type="image/png" sizes="128x128" href="icono.png?v=4" />
+    <link rel="icon" type="image/svg+xml" href="icono.svg?v=4" />
+    <link rel="stylesheet" href="css/estilos.css" />
+  </head>
+  <body>
+    <!-- Paisaje de fondo -->
+    <svg id="land" viewBox="-800 0 2400 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+          <stop stop-color="#fff3ee" />
+          <stop offset="1" stop-color="#e9b9c0" />
+        </linearGradient>
+        <g id="p">
+          <path d="M0-120 30-70H18L44-30H28L58 14H-58L-28-30H-44L-18-70H-30Z" />
+          <path
+            d="M0-120 30-70Q12-80 0-72-12-80-30-70ZM18-70 44-30Q22-42 0-32-22-42-44-30L-18-70Q0-58 18-70Z"
+            fill="#ffe9e6"
+            opacity=".85"
+          />
+        </g>
+      </defs>
+      <!-- Los pinos se repiten en espejo a los lados para llenar pantallas anchas -->
+      <path
+        id="cerro1"
+        d="M-800 190C-600 130-400 230-200 190S140 130 300 180 560 150 720 180 1050 220 1200 180 1500 150 1600 190V400H-800Z"
+        fill="#a8465a"
+      />
+      <g id="pinos1" fill="#5a1b36">
+        <use href="#p" x="90" y="190" />
+        <use href="#p" x="180" y="205" />
+        <use href="#p" x="560" y="190" />
+        <use href="#p" x="690" y="200" />
+        <use href="#p" x="420" y="215" />
+      </g>
+      <use href="#pinos1" transform="scale(-1 1)" />
+      <use href="#pinos1" transform="translate(1600) scale(-1 1)" />
+      <path
+        id="cerro2"
+        d="M-800 250C-620 200-420 290-200 255S160 205 400 250 760 215 900 245 1250 280 1400 240 1550 230 1600 245V400H-800Z"
+        fill="#dc9aa4"
+      />
+      <g id="pinos2" fill="#1f4a3d">
+        <use href="#p" x="235" y="270" />
+        <use href="#p" x="620" y="262" />
+        <use href="#p" x="30" y="275" />
+        <use href="#p" x="760" y="265" />
+      </g>
+      <use href="#pinos2" transform="scale(-1 1)" />
+      <use href="#pinos2" transform="translate(1600) scale(-1 1)" />
+      <path
+        id="nieve"
+        d="M-800 300C-600 250-400 330-180 310S180 245 430 300 760 260 950 300 1300 330 1600 280V400H-800Z"
+        fill="url(#g)"
+      />
+    </svg>
+    <svg id="wire" aria-hidden="true"></svg>
+
+    <main>
+      <!-- Escena 1: el sobre -->
+      <section id="s1" class="scene on">
+        <h1>Para Lulu</h1>
+        <button id="env" aria-label="Abrir la carta">
+          <i class="back"></i><i class="flap"></i><i class="sheet"></i><i class="pocket"></i
+          ><i class="fold"></i><i class="flap" id="front"></i>
+          <svg class="seal" viewBox="0 0 100 100" aria-hidden="true">
+            <path
+              d="M50 4Q66 1 74 13 92 16 91 34 103 48 92 62 93 82 75 86 64 101 49 94 32 101 23 86 5 82 8 63-3 48 9 34 8 15 27 13 36 1 50 4Z"
+              fill="#a31524"
+            />
+            <circle cx="50" cy="49" r="33" fill="#c3202f" />
+            <path
+              d="M22 40A30 30 0 0 1 60 20"
+              fill="none"
+              stroke="#ec6a70"
+              stroke-width="4"
+              stroke-linecap="round"
+            />
+            <path
+              d="M50 26V72M30 37.500 70 60.500M70 37.500 30 60.500M43 30 50 37 57 30M43 68 50 61 57 68"
+              stroke="#ffe3cf"
+              stroke-width="4.500"
+              fill="none"
+              stroke-linecap="round"
+            />
+          </svg>
+        </button>
+        <p>Ábrela, es para ti</p>
+      </section>
+
+      <!-- Escena 2: la carta -->
+      <section id="s2" class="scene" aria-label="La carta">
+        <article id="paper">
+          <svg viewBox="0 0 128 84" aria-hidden="true">
+            <g stroke="#1f5a41" stroke-width="3.500" stroke-linecap="round" fill="none">
+              <path d="M128 6Q80 8 22 34M128 14Q108 36 96 74" />
+              <path
+                d="M110 8 96-2M110 8 102 26M94 11 80 1M94 11 86 30M78 15 64 5M78 15 70 34M62 20 48 11M62 20 54 38M46 25 33 18M46 25 38 42M118 30 126 40M118 30 104 32M110 44 119 54M110 44 96 47M103 58 112 68M103 58 90 60"
+              />
+            </g>
+            <circle cx="104" cy="20" r="8" fill="#c3202f" />
+            <circle cx="118" cy="24" r="7" fill="#a31524" />
+            <circle cx="110" cy="33" r="7" fill="#d8394a" />
+            <g fill="#ffd3cf">
+              <circle cx="101" cy="17" r="2" />
+              <circle cx="108" cy="30" r="2" />
+            </g>
+          </svg>
+          <h2>Mi Lulu:</h2>
+          <div id="msg">
+            <p>
+              Nos conocemos desde hace casi un mes y tres días, y mira, creo que esta será la primera carta de
+              Navidad que te escribo.
+            </p>
+            <p>
+              Quería decirte que me alegra muchísimo haberte conocido. El año ya está llegando a su fin y,
+              entre tantas cosas que han pasado, me quedo con la bonita casualidad de haberte encontrado en mi
+              camino. La verdad, hemos compartido momentos, conversaciones y algunas experiencias que hacen
+              que te tenga un cariño especial.
+            </p>
+            <p>
+              Espero que esta noche la pases muy bonito junto a las personas que quieres, que disfrutes mucho
+              con tus seres queridos y que nunca te falten motivos para sonreír. Deseo de corazón que el
+              próximo año te traiga cosas maravillosas, nuevas oportunidades y muchas razones para ser feliz.
+            </p>
+            <p>
+              Y nada, espero que esto sea apenas el comienzo de una linda historia, de una amistad que podamos
+              seguir construyendo y cuidando con el tiempo. Gracias por tu compañía, por estar ahí y por cada
+              momento compartido.
+            </p>
+            <p>
+              Quiero que sepas que valoro mucho haberte conocido y que, de mi parte, siempre habrá ganas de
+              cuidar lo bonito que estamos construyendo. Y quién sabe, quizás la vida nos tenga preparadas más
+              experiencias y algo más bonito de lo que imaginamos.
+            </p>
+            <p>Te deseo una muy feliz Navidad. Que Dios te bendiga siempre y cuide mucho de ti.&nbsp;❤️</p>
+            <p class="sign">Con cariño, Alonso.</p>
+          </div>
+        </article>
+        <button id="next" class="go">Una cosita más…</button>
+      </section>
+
+      <!-- Escena 3: el arbolito -->
+      <section id="s3" class="scene" aria-label="El arbolito">
+        <div id="tree">
+          <!-- Dibujo fijo: js/arbol.js llena las ramas, los adornos y los regalos -->
+          <svg viewBox="0 0 320 400" aria-hidden="true">
+            <defs>
+              <radialGradient id="h">
+                <stop stop-color="#ffe9a8" stop-opacity=".85" />
+                <stop offset="1" stop-color="#ffe9a8" stop-opacity="0" />
+              </radialGradient>
+            </defs>
+            <circle id="halo" cx="160" cy="34" r="95" fill="url(#h)" />
+            <ellipse cx="160" cy="390" rx="140" ry="13" fill="#b9707e" />
+            <path d="M146 320H174V388H146Z" fill="#5b2c1f" />
+            <path d="M163 320H174V388H163Z" fill="#43200f" />
+            <g id="ramas"></g>
+            <g id="adornos"></g>
+            <g id="regalos"></g>
+          </svg>
+          <!-- Lo que se enciende: luces y estrella -->
+          <svg class="encima" viewBox="0 0 320 400" aria-hidden="true">
+            <g id="lights"></g>
+            <g id="star">
+              <path
+                d="M160.0 6.0L167.1 24.3L186.6 25.3L171.4 37.7L176.5 56.7L160.0 46.0L143.5 56.7L148.6 37.7L133.4 25.3L152.9 24.3Z"
+              />
+              <path
+                class="claro"
+                d="M160 34L167.1 24.3 186.6 25.3ZM160 34L171.4 37.7 176.5 56.7ZM160 34L160.0 46.0 143.5 56.7ZM160 34L148.6 37.7 133.4 25.3ZM160 34L152.9 24.3 160.0 6.0Z"
+              />
+            </g>
+          </svg>
+        </div>
+        <div id="wish" aria-live="polite">
+          <span class="pista">Toca las cuatro esferas grandes<br />para encender el árbol</span>
+        </div>
+      </section>
+    </main>
+    <!-- Nieve y destellos -->
+    <canvas id="snow" aria-hidden="true"></canvas>
+    <button id="music" hidden aria-pressed="true">Música: sí</button>
+
+    <script src="js/arbol.js"></script>
+    <script src="js/script.js"></script>
+  </body>
+</html>
