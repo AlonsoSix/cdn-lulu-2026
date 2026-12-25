@@ -228,7 +228,7 @@ $('next').onclick = () => show('s3');
 /* Arbolito */
 const BALLS = [
   [39, 35, '#e23b48', 'Que la vida nos permita seguir coincidiendo por mucho tiempo.'],
-  [62, 48.5, '#f2b63c', 'Que nunca se apague esa luz tan bonita que llevas contigo.'],
+  [62, 48.5, '#f2b63c', 'Que nunca se apague esa luz tan bonita que llevás con vos.'],
   [36, 60, '#ef86ae', 'Que esta Navidad te regale momentos que se queden para siempre.'],
   [60, 73, '#e8e3f5', 'Y que sigamos teniendo mucho de qué conversar.'],
 ];

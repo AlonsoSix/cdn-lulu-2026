@@ -418,16 +418,16 @@ button:focus-visible {
 #again {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  min-height: 44px;
-  padding: 6px 20px;
-  border-radius: 22px;
+  gap: 8px;
+  min-height: 38px;
+  padding: 4px 16px;
+  border-radius: 19px;
   background: var(--pine);
   color: #fff;
   box-shadow: 0 4px 0 #0f3527;
 }
 #again svg {
-  width: 22px;
+  width: 18px;
   fill: none;
   stroke: currentColor;
   stroke-width: 2;
@@ -453,7 +453,7 @@ button:focus-visible {
 }
 #again {
   position: relative;
-  font-size: 19px;
+  font-size: 16px;
 }
 #music {
   font-size: 16px;
